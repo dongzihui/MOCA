@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+  <header>
+    <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta http-equiv="Access-Control-Allow-Origin" content="*">
+    <link rel="stylesheet" type="text/css" href="index.css">
+    <script src="js/jquery.js" type="text/javascript"></script>
+    <script src="index.js" type="text/javascript"></script> 
+    <title>CageMind</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  </header>
+  <body>
+      <div id="main">
+          <nav>
+              <div class="w">
+                <div class="nav_box">
+                    <h1><a href="#"><img src="head02.png" alt="" class="head01"></a></h1>
+                    <h1><a href="#"><img src="hangroup.png" alt="" class="head01"></a></h1>
+                </div>
+                  <div class="nav_box2">
+                      <p style="font-size:40px;">CageMind:</p>
+                      <br />
+                      <p style="font-size:40px;">Metal-Organic Cage Structure Prediction System</p>
+                  </div>
+                  <div class="nav_box3">
+                  </div>
+              </div>
+          </nav>
+          <div class="introduce">
+              <div class="content">
+                  <div class="content1">
+                      <br />
+                      <p>This webpage is the graphical user interface of CageMind which can predict the structure of metal-organic cages before you start the experiment.</p>
+                      <p>Developed by Zihui Dong from the Yingfeng Han research group of Northwest University, China.</p>
+                      <p><a href="http://www.github.com/lukasturcani/cage_prediction">Here is the associated GitHub project.</a></p>
+                      <p>This website does not collect or store any information about you or your organization.</p>
+                      <br />
+                      <p>Usage Steps：</p>
+                      <p>1、Put SMILES strings of metal node and organic ligand in the corresponding input boxes.</p>
+                      <p title="This will have a significant impact on the prediction results of the assembled structure.">2、Fill in most likely coordination numbers of nodes and ligands in the corresponding input boxes one by one.</p>
+                      <p>3、Fill in link elements between node and ligand in the corresponding input boxes in sequence.</p>
+                      <p>4、Click the "Prediction" button and wait for the result.</p>
+                      <p>5、The system will provide you with at least one prediction result. The output file will be in the ".mol" format.</p>
+                      <br />
+                      <p>
+                      Note：<br />
+                        * We recommend <i>Mercury</i> or <i>Diamond</i> for the visualization of .mol files.<br />
+                        * The structure prediction from this system is provided for reference only.<br />
+                      </p>
+                      <br />
+                  </div>
+              </div>
+              <div>
+              <div class="content2">
+                  <div class="content21">
+                      <p class="content211">NECE:</p>
+                      <p class="content211">ED:</p>
+                      <p class="content211">MV:</p>
+                      <p class="content211">T:</p>
+                      <p class="content211">LN:</p>
+                      <p class="content211">NCN:</p>
+                      <p class="content211">NHG:</p>
+                      <p class="content211">AD:</p>
+                      <p class="content211">MD:</p>
+                      <p class="content211">Ligand smiles:</p>
+                      <p class="content211">Ligand binding site:</p>
+                      <p class="content211">Node smiles:</p>
+                      <p class="content212">Output：</p>
+                  </div>
+                  <form id="myForm">
+                      <div class="content22">
+                          <input name="ANNC" type="text" id="NECE"/>
+                      </div>
+                      <div class="content23">
+                          <input name="ED" type="text" id="ED"/>
+                      </div>
+                      <div class="content24">
+                          <input name="MV" type="text" id="MV"/>
+                      </div>
+                      <div class="content25">
+                          <input name="T" type="text" id="T"/>
+                      </div>
+                      <div class="content26">
+                          <input name="LN" type="text" id="LN"/>
+                      </div>
+                      <div class="content27">
+                          <input name="NCN" type="text" id="NCN"/>
+                      </div>
+                      <div class="content28">
+                          <input name="NHG" type="text" id="NHG"/>
+                      </div>
+                      <div class="content30">
+                          <input name="AD" type="text" id="AD"/>
+                      </div>
+                      <div class="content310">
+                          <input name="MD" type="text" id="MD"/>
+                      </div>
+                      <div class="content32">
+                          <input name="LeS" type="text" id="LeS"/>
+                      </div>
+                      <div class="content340">
+                          <input name="LBS" type="text" id="LBS"/>
+                      </div>
+                      <div class="content35">
+                          <input name="NS" type="text" id="NS"/>
+                      </div>
+                      <div class="content290">
+                          <button class="predict_button" id="content281" type="button" name="submit" onclick="submitForm()">Prediction</button>
+                      </div>
+                      <div class="content34" id="responseData"></div>
+                  </form>
+              </div>
+              <div class="content210">
+                  <button id="downloadButton111">Download</button></div>
+              </div>
+      </div>
+      <div class="content3">
+          <div class="content31">
+              <div class="content311"><img src="xibeifoot.png" alt="" class="head01"></div>
+              <div class="content312">
+                  <br>
+                  &copy; 2026 Han Group. All rights reserved.
+              </div>
+          </div>
+      </div>
+  <script>
+    document.getElementById('downloadButton111').addEventListener('click', function() {
+        // 这里我们假设要下载的文件名是已知的，或者可以从某个地方获取
+        const filename = 'example.mol'; // 替换为实际的文件名
+        // 发起fetch请求到Flask的下载路由
+        fetch(`http://127.0.0.1:5000/download/${filename}`, {
+            method: 'GET',
+            headers: {
+                // 如果需要，可以在这里添加额外的请求头
+                'Content-Type': 'application/json', // 通常对于文件下载这不是必需的
+            },
+        })
+        .then(response => {
+            // 检查响应状态
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            // 创建一个Blob对象来存储文件数据
+            return response.blob();
+        })
+        .then(blob => {
+            // 创建一个指向Blob对象的URL
+            const url = window.URL.createObjectURL(blob);
+
+            // 创建一个隐藏的<a>元素并设置其下载属性和href属性
+            const a = document.createElement('a');
+            a.style.display = 'none';
+            a.href = url;
+            a.download = filename; // 设置下载的文件名
+            // 将<a>元素添加到文档中（虽然它是隐藏的）
+            document.body.appendChild(a);
+            // 触发点击事件以下载文件
+            a.click();
+            // 释放URL对象
+            window.URL.revokeObjectURL(url);
+            // 可选：从文档中移除<a>元素
+            document.body.removeChild(a);
+        })
+        .catch(error => {
+            // 显示错误消息
+            console.error('There was a problem with the fetch operation:', error);
+            alert('Failed to download file.');
+        });
+    });
+    function displayData(data) {
+            const userInfoDiv = document.getElementById('responseData');
+            userInfoDiv.innerHTML = `
+                ${data.data.MachineLearningModel}
+            `;
+        }
+  </script>
+  </body>
+</html>

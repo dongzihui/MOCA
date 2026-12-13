@@ -1,0 +1,24 @@
+# 项目 Python 依赖
+# 来源：CageMind/ 与 CageVault/ 下全部 .py 的第三方 import，版本对照当前环境 pip list
+# 注：Flask、Flask-Cors、stk 当前环境未安装，版本取自原 requirements.txt
+
+catboost==1.2.10
+dionysus==2.1.1
+Flask==3.0.3
+Flask-Cors==5.0.0
+imbalanced-learn==0.14.2
+joblib==1.6.0
+matplotlib==3.8.4
+mplcyberpunk==0.7.1
+numpy==2.5.2
+pandas==3.0.5
+# 手动追加：分子式解析
+pymatgen==2026.10.24
+pyscf==2.13.1
+PyYAML==6.0.3
+rdkit==2024.3.5
+scikit-learn==1.9.0
+scipy==1.18.1
+seaborn==0.13.2
+stk==2021.8.2.0
+xgboost==3.4.1

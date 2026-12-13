@@ -1,0 +1,10 @@
+{
+  "best_name": "RandomForest",
+  "parameters": {
+    "model__estimator__max_depth": null,
+    "model__estimator__min_samples_split": 2,
+    "model__estimator__n_estimators": 800
+  },
+  "inner_score": 0.7115707198613302,
+  "selection_metric": "f1_macro"
+}
